@@ -1,126 +1,64 @@
-# 🔍 PlagiaScope - Plagiarism Detector
+# Plagiarism Detection
 
-![Java](https://img.shields.io/badge/Java-JDK%208%2B-orange?logo=openjdk)
-![GUI](https://img.shields.io/badge/GUI-Java%20Swing-blue)
-![Status](https://img.shields.io/badge/status-completed-brightgreen)
+This is a small Java desktop app that compares two pieces of text and tells you how similar they are. You paste the original text on the left, the suspected text on the right, press a button, and it gives you a percentage and a verdict.
 
-A desktop application built in **Java Swing** that compares two pieces of text and shows how similar they are, with a percentage score and a colour-coded verdict.
+We made it for our Finite Automata Theory and Formal Language course at SZABIST. The report and slides we submitted are in the `docs` folder.
 
-Developed as a semester project for the course **Finite Automata Theory and Formal Language** at SZABIST University.
+## What it does
 
----
+- Takes two texts as input
+- Shows the similarity percentage, matched words, total words and unique words
+- Gives a verdict in red, yellow or green depending on the score
+- Has a simple animated bar showing the match ratio
+- Warns you if one of the boxes is empty
+- Has a clear button to start over
 
-## 📑 Table of Contents
-- [Features](#-features)
-- [How It Works](#-how-it-works)
-- [Verdict Levels](#-verdict-levels)
-- [Getting Started](#-getting-started)
-- [Usage](#-usage)
-- [Project Structure](#-project-structure)
-- [Tech Stack](#-tech-stack)
-- [Limitations](#-limitations)
-- [Authors](#-authors)
+## How it works
 
----
-
-## ✨ Features
-- Two input panels: **Original Text** and **Suspected Text**
-- Similarity percentage, matched words, total words and unique tokens
-- Colour-coded verdict (red / yellow / green)
-- Animated match-ratio progress bar
-- Input validation (shows an error if a field is empty)
-- **Clear All** button to reset the app
-- Modern dark-themed interface
-
----
-
-## ⚙️ How It Works
-1. **Tokenize**: both texts are converted to lowercase and split into words. Any character that is not a letter acts as a separator.
-2. **Match**: every word of the original text is checked against the set of words in the suspected text.
-3. **Compute**: the similarity score is calculated as:
+Both texts are made lowercase and split into words (anything that isn't a letter counts as a separator). Then each word from the original text is looked up in the suspected text. The score is:
 
 ```
-Similarity (%) = (matched words / total words in original text) x 100
+similarity = matched words / total words in original text * 100
 ```
 
-4. **Verdict**: the score is classified into one of three levels.
+| Score | Verdict |
+|-------|---------|
+| 70% or more | High plagiarism |
+| 40% to 69% | Moderate similarity |
+| Below 40% | Low similarity |
 
----
+## Running it
 
-## 🚦 Verdict Levels
+You need Java (JDK 8 or newer) installed. You can check with `java -version`.
 
-| Similarity | Verdict | Colour |
-|------------|---------|--------|
-| 70% and above | High plagiarism detected | 🔴 Red |
-| 40% - 69% | Moderate similarity | 🟡 Yellow |
-| Below 40% | Low similarity | 🟢 Green |
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-- Java Development Kit (JDK) 8 or newer. Check with:
-  ```bash
-  java -version
-  ```
-
-### Installation
 ```bash
-# Clone the repository
 git clone https://github.com/YOUR-USERNAME/plagiarism-detection.git
-
-# Go into the project folder
 cd plagiarism-detection
-```
-
-### Compile and Run
-```bash
 javac PlagiarismDetector.java
 java PlagiarismDetector
 ```
 
----
+A window will open. Paste your texts, click **RUN ANALYSIS**, and use **CLEAR ALL** when you want to reset.
 
-## 🖥️ Usage
-1. Paste or type the original text in the left panel.
-2. Paste or type the suspected text in the right panel.
-3. Click **RUN ANALYSIS**.
-4. Read the similarity score, verdict and word statistics in the result card.
-5. Click **CLEAR ALL** to start over.
+## Files
 
----
-
-## 📁 Project Structure
 ```
-plagiarism-detection/
-├── PlagiarismDetector.java   # Main application (GUI + logic)
-├── docs/
-│   ├── PlagiarismDetection_Report_Final.docx
-│   └── PlagiarismDetection_FA_Presentation.pptx
-└── README.md
+PlagiarismDetector.java   - the whole app (GUI and logic)
+docs/                     - project report and presentation
+README.md
 ```
 
----
+## Built with
 
-## 🛠️ Tech Stack
-- **Language:** Java
-- **GUI:** Java Swing / AWT
-- **Data structures:** `HashSet` (Java Collections)
-- **Text processing:** Regular expressions
+Java, Swing for the interface, and a `HashSet` plus regex for the word matching.
 
----
+## Known limitations
 
-## ⚠️ Limitations
-- Compares individual words only, not phrases or sentence structure.
-- The score is one-directional (how much of the original text appears in the suspected text).
-- Only English letters (a-z) are recognised; numbers and other scripts are ignored.
+- It only compares single words, so it won't catch copied sentence structure or reworded text.
+- The score is one-directional: it measures how much of the original appears in the suspected text, not the other way round.
+- Only English letters are counted, so numbers and other languages are ignored.
 
----
+## Authors
 
-## 👩‍💻 Authors
-- **Sanjna** (2412490)
-- **Azeema** (2512474)
-
-Submitted to: **Ms Misbah Anwer**
-Department of Computer Science, SZABIST University
+Sanjna (2412490) and Azeema (2512474)
+Submitted to Ms Misbah Anwer, Department of Computer Science, SZABIST University
