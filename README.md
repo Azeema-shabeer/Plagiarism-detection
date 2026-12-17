@@ -58,7 +58,3 @@ Java, Swing for the interface, and a `HashSet` plus regex for the word matching.
 - The score is one-directional: it measures how much of the original appears in the suspected text, not the other way round.
 - Only English letters are counted, so numbers and other languages are ignored.
 
-## Authors
-
-Sanjna (2412490) and Azeema (2512474)
-Submitted to Ms Misbah Anwer, Department of Computer Science, SZABIST University
